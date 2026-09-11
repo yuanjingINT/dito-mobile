@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dito</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f1115">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="app">
+  <!-- 配对面（未连接时） -->
+  <section id="pair-view" hidden>
+    <div class="logo">D</div>
+    <h1>连接电脑上的 Dito</h1>
+    <p class="dim">在电脑上运行 <code>dito mobile</code>，用 iPhone 相机扫描终端里的二维码即可打开本页；也可以手动粘贴配对链接。</p>
+    <form id="pair-form">
+      <input id="pair-url" type="url" placeholder="https://…/p/r-xxxxxxxx?k=…" autocomplete="off">
+      <button type="submit">连接</button>
+    </form>
+    <p id="pair-error" class="err"></p>
+  </section>
+
+  <!-- 聊天面（配对成功后） -->
+  <section id="chat-view" hidden>
+    <header>
+      <span id="conn-dot" class="dot"></span>
+      <span id="conn-text">连接中…</span>
+      <button id="unpair" title="解除配对">⎋</button>
+    </header>
+    <div id="chat-log"></div>
+    <form id="chat-form">
+      <button type="button" id="mic" title="按住说话">🎙</button>
+      <input id="chat-input" type="text" placeholder="跟电脑上的 Dito 说点什么…" autocomplete="off">
+      <button type="submit" id="send">发送</button>
+    </form>
+    <p id="rec-hint" class="dim" hidden>松开发送，松开前按「取消」可撤销</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

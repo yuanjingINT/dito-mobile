@@ -1,0 +1,10 @@
+# 终端模块 Ubuntu rootfs（62MB，用 android/scripts/fetch-terminal-rootfs.sh 拉取）
+android/terminal/src/main/assets/*.tar.xz
+android/app/build/
+android/.gradle/
+android/build/
+android/local.properties
+android/.idea/
+android/*.iml
+pwa/node_modules/
+.DS_Store

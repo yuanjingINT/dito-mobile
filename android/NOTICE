@@ -1,0 +1,11 @@
+Dito Mobile — 基于 Operit 修改（GPL-3.0-only）
+
+本工程是 Operit（https://github.com/AAswordman/Operit，LGPL-3.0-only）的衍生作品。
+依据 LGPL-3.0 许可证第 3 条，本工程整体以 GNU General Public License v3.0（GPL-3.0-only）
+发布。原仓库的工具、示例与第三方依赖可能采用各自的许可证，以对应目录的许可文件为准。
+
+主要修改（相对上游 Operit）：
+- 应用更名与重定位：applicationId/namespace 改为 fun.dito.mobile，应用名 Dito
+- 深度裁剪：移除虚拟形象/本地大模型/终端/虚拟显示等重模块（进行中）
+- 提示词重写为「Dito 移动版」（进行中）
+- 新增：扫码配对连接 Dito 桌面端、远程聊天通道、MCP 客户端接入电脑工具（进行中）
