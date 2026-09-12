@@ -8,7 +8,7 @@ operit_prepare_git_source(
     OPERIT_SABA_SOURCE_DIR
     OPERIT_SABA_BINARY_DIR
     saba
-    "https://github.com/benikabocha/saba.git"
+    "https://ghfast.top/https://github.com/benikabocha/saba.git"
     "master"
 )
 
@@ -26,7 +26,7 @@ operit_prepare_git_source(
     OPERIT_BULLET3_SOURCE_DIR
     OPERIT_BULLET3_BINARY_DIR
     bullet3
-    "https://github.com/bulletphysics/bullet3.git"
+    "https://ghfast.top/https://github.com/bulletphysics/bullet3.git"
     "master"
 )
 

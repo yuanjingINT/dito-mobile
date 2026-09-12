@@ -8,7 +8,7 @@ operit_prepare_git_source(
     QUICKJS_DIR
     OPERIT_QUICKJS_BINARY_DIR
     quickjs
-    "https://github.com/bellard/quickjs.git"
+    "https://ghfast.top/https://github.com/bellard/quickjs.git"
     "master"
 )
 

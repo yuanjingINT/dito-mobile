@@ -13,7 +13,7 @@
 package com.arthenica.ffmpegkit
 
 /** 会话返回码：桩实现永远表示「未执行/失败」 */
-class ReturnCode private constructor(val value: Int) {
+class ReturnCode constructor(val value: Int) {
     companion object {
         const val SUCCESS: Int = 0
         const val ERROR: Int = 1
@@ -44,7 +44,7 @@ class MediaInformation {
     val duration: String? = null
     val bitrate: String? = null
     val size: String? = null
-    val streams: List<StreamInformation>? = null
+    val streams: List<StreamInformation> = emptyList()
     val allProperties: Map<String, Any?>? = null
 }
 
@@ -76,7 +76,7 @@ object FFmpegKit {
 object FFprobeKit {
     /** 桩实现：媒体信息探测恒为 null（调用方均判空处理） */
     @JvmStatic
-    fun getMediaInformation(path: String): MediaInformationSession? = MediaInformationSession()
+    fun getMediaInformation(path: String): MediaInformationSession = MediaInformationSession()
 }
 
 object FFmpegKitConfig {

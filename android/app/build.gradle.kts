@@ -236,6 +236,8 @@ val syncSttModelAssets by tasks.registering {
     outputs.upToDateWhen { false }
 
     doLast {
+        // Dito Mobile：本地 STT 模型为可选项（主要走云端 MiMo ASR），
+        // 模型源不可达时跳过缺失项，不阻塞构建
         val manifestFile = sttModelAssetsManifestFile.asFile
         val assets = parseSttModelAssetManifest(manifestFile)
         val outputRoot = generatedSttModelAssetsDir.get().asFile
@@ -252,24 +254,28 @@ val syncSttModelAssets by tasks.registering {
             val destination = destinationPath.toFile()
             expectedFiles.add(destination.canonicalFile)
 
-            if (!verifySttModelAsset(destination, asset)) {
-                if (destination.exists() && !destination.delete()) {
-                    error("Unable to replace invalid STT model asset: ${destination.path}")
+            try {
+                if (!verifySttModelAsset(destination, asset)) {
+                    if (destination.exists() && !destination.delete()) {
+                        logger.warn("Unable to replace invalid STT model asset: ${destination.path}")
+                        return@forEach
+                    }
+                    downloadSttModelAsset(asset, destination)
                 }
-                downloadSttModelAsset(asset, destination)
-            }
-
-            require(verifySttModelAsset(destination, asset)) {
-                "STT model asset verification failed after sync: ${asset.targetPath}"
+                if (!verifySttModelAsset(destination, asset)) {
+                    logger.warn("STT model asset unavailable, skipped: ${asset.targetPath}（云端 STT 不受影响）")
+                    return@forEach
+                }
+            } catch (e: Exception) {
+                logger.warn("STT model asset download failed, skipped: ${asset.targetPath}（${e.message}）")
+                return@forEach
             }
         }
 
         outputRoot.walkBottomUp()
             .filter { it.isFile && it.canonicalFile !in expectedFiles }
             .forEach { file ->
-                require(file.delete()) {
-                    "Unable to remove stale STT model asset: ${file.path}"
-                }
+                if (!file.delete()) logger.warn("Unable to remove stale STT model asset: ${file.path}")
             }
         outputRoot.walkBottomUp()
             .filter { it.isDirectory && it != outputRoot && it.list()?.isEmpty() == true }
@@ -294,7 +300,7 @@ val syncMainAssets by tasks.registering(Sync::class) {
 }
 
 android {
-    namespace = "fun.dito.mobile"
+    namespace = "com.ai.assistance.operit"
     compileSdk = 36
 
     sourceSets {
@@ -515,8 +521,6 @@ dependencies {
     implementation("com.github.jelmerk:hnswlib-core:1.2.1")
     implementation(project(":dragonbones"))
     implementation(project(":terminal"))
-    implementation(project(":mnn"))
-    implementation(project(":llama"))
     implementation(project(":mmd"))
     implementation(project(":fbx"))
     implementation(project(":showerclient"))

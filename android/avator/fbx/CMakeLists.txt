@@ -8,7 +8,7 @@ operit_prepare_git_source(
     OPERIT_UFBX_SOURCE_DIR
     OPERIT_UFBX_BINARY_DIR
     ufbx
-    "https://github.com/ufbx/ufbx.git"
+    "https://ghfast.top/https://github.com/ufbx/ufbx.git"
     "main"
 )
 

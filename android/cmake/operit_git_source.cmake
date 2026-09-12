@@ -51,9 +51,11 @@ function(operit_resolve_git_ref out_var repository git_ref)
 endfunction()
 
 function(operit_github_archive_url out_var repository resolved_sha)
+    # 允许仓库地址带加速前缀（如 https://ghfast.top/https://github.com/...），归一化后再匹配
     set(repository_without_suffix "${repository}")
+    string(REGEX REPLACE "^https://[a-z0-9.-]+/https://github\\.com/" "https://github.com/" repository_without_suffix "${repository_without_suffix}")
     string(REGEX REPLACE "\\.git$" "" repository_without_suffix "${repository_without_suffix}")
-    string(REGEX REPLACE "^https://github.com/([^/]+)/(.+)$" "https://github.com/\\1/\\2/archive/${resolved_sha}.tar.gz" archive_url "${repository_without_suffix}")
+    string(REGEX REPLACE "^https://github.com/([^/]+)/(.+)$" "https://ghfast.top/https://github.com/\\1/\\2/archive/${resolved_sha}.tar.gz" archive_url "${repository_without_suffix}")
 
     if("${archive_url}" STREQUAL "${repository_without_suffix}")
         message(FATAL_ERROR "Only GitHub archive sources are supported by operit_github_archive_url: ${repository}")

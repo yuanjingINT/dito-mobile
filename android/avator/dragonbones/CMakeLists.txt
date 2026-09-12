@@ -10,7 +10,7 @@ operit_prepare_git_source(
     OPERIT_DRAGONBONES_CPP_SOURCE_DIR
     OPERIT_DRAGONBONES_CPP_BINARY_DIR
     dragonbones_cpp
-    "https://github.com/DragonBones/DragonBonesCPP.git"
+    "https://ghfast.top/https://github.com/DragonBones/DragonBonesCPP.git"
     "f696143045e07b7c4c4590bdd95534e9e8074b37"
 )
 

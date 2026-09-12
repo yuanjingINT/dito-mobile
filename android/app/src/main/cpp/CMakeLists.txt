@@ -41,7 +41,7 @@ if(ANDROID)
             OPERIT_SHERPA_NCNN_SOURCE_DIR
             OPERIT_SHERPA_NCNN_BINARY_DIR
             sherpa_ncnn
-            "https://github.com/k2-fsa/sherpa-ncnn.git"
+            "https://ghfast.top/https://github.com/k2-fsa/sherpa-ncnn.git"
             "master"
     )
 
@@ -105,7 +105,7 @@ if(ANDROID)
             OPERIT_WAMR_SOURCE_DIR
             OPERIT_WAMR_BINARY_DIR
             wamr
-            "https://github.com/bytecodealliance/wasm-micro-runtime.git"
+            "https://ghfast.top/https://github.com/bytecodealliance/wasm-micro-runtime.git"
             "main"
     )
 

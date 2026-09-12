@@ -8,3 +8,5 @@ android/.idea/
 android/*.iml
 pwa/node_modules/
 .DS_Store
+*.apk
+apk/
