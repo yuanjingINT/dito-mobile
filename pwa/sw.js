@@ -1,6 +1,6 @@
 /* Dito PWA Service Worker：缓存应用外壳（网络优先，离线兜底）。 */
-const CACHE = "dito-pwa-v1";
-const SHELL = ["./", "app.css", "app.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+const CACHE = "dito-pwa-v2";
+const SHELL = ["./", "index.html", "app.css", "app.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

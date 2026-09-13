@@ -2,44 +2,119 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Dito</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>dito — 手机端</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0f1115">
+<meta name="theme-color" content="#0a0e14">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
 <main id="app">
-  <!-- 配对面（未连接时） -->
+
+  <!-- ── 配对 / 连接 ─────────────────────────────────────── -->
   <section id="pair-view" hidden>
-    <div class="logo">D</div>
-    <h1>连接电脑上的 Dito</h1>
-    <p class="dim">在电脑上运行 <code>dito mobile</code>，用 iPhone 相机扫描终端里的二维码即可打开本页；也可以手动粘贴配对链接。</p>
+    <div class="brand big"><span class="d">d</span>ito<span class="caret"></span></div>
+    <p class="tagline">跑在电脑里的虚拟生命 · 手机入口</p>
+
+    <div class="term">
+      <div class="term-head"><i></i><i></i><i></i><span>yuanjing@arch — dito</span></div>
+      <div id="pair-log" class="term-body">
+        <div class="t-line dim">$ dito mobile<span class="caret"></span></div>
+      </div>
+    </div>
+
     <form id="pair-form">
-      <input id="pair-url" type="url" placeholder="https://…/p/r-xxxxxxxx?k=…" autocomplete="off">
-      <button type="submit">连接</button>
+      <input id="pair-url" type="url" inputmode="url" placeholder="粘贴配对链接 https://…/p/r-xxxx?k=…" autocomplete="off">
+      <button type="submit" class="btn">连接</button>
     </form>
-    <p id="pair-error" class="err"></p>
+    <button id="scan-btn" class="btn ghost" hidden>
+      <svg viewBox="0 0 24 24" class="ic"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M3 12h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      扫描电脑上的二维码
+    </button>
+
+    <div id="saved-box" hidden>
+      <h3 class="sec"># 已保存的电脑</h3>
+      <div id="saved-list"></div>
+    </div>
+    <p class="pair-hint dim">在电脑上运行 <code>dito mobile</code>，用相机扫描终端里的二维码即可自动连接。</p>
   </section>
 
-  <!-- 聊天面（配对成功后） -->
+  <!-- ── 聊天 ────────────────────────────────────────────── -->
   <section id="chat-view" hidden>
     <header>
-      <span id="conn-dot" class="dot"></span>
-      <span id="conn-text">连接中…</span>
-      <button id="unpair" title="解除配对">⎋</button>
+      <button id="menu-btn" class="icon-btn" aria-label="会话列表">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="head-mid">
+        <div class="brand"><span class="d">d</span>ito<span class="caret"></span></div>
+        <div class="conn-line"><span id="conn-dot" class="dot"></span><span id="conn-text">连接中…</span></div>
+      </div>
+      <button id="voice-btn" class="icon-btn accent" aria-label="dito voice">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
     </header>
+
     <div id="chat-log"></div>
+
+    <div id="rec-bar" hidden>
+      <span class="rec-dot"></span><span id="rec-text">聆听中…</span>
+      <button id="rec-cancel">取消</button>
+    </div>
+
     <form id="chat-form">
-      <button type="button" id="mic" title="按住说话">🎙</button>
-      <input id="chat-input" type="text" placeholder="跟电脑上的 Dito 说点什么…" autocomplete="off">
-      <button type="submit" id="send">发送</button>
+      <button type="button" id="mic" class="icon-btn" aria-label="按住说话">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <input id="chat-input" type="text" placeholder="给 dito 发消息…" autocomplete="off" enterkeyhint="send">
+      <button type="submit" id="send" class="btn" aria-label="发送">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M4 12 20 4l-4.2 16-4.4-6.2L4 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
     </form>
-    <p id="rec-hint" class="dim" hidden>松开发送，松开前按「取消」可撤销</p>
   </section>
+
+  <!-- ── dito voice 全屏模式 ─────────────────────────────── -->
+  <section id="voice-view" hidden>
+    <header class="v-head">
+      <span class="v-title"><span class="accent-mono">#</span> dito voice</span>
+      <button id="voice-close" class="icon-btn" aria-label="退出语音">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <div class="orb-stage">
+      <div class="orb-halo" id="orb-halo"></div>
+      <button id="orb" aria-label="按住说话">
+        <span class="orb-core"></span>
+      </button>
+      <div class="orb-rings"><i></i><i></i><i></i></div>
+    </div>
+    <div id="voice-state" class="v-state">待机</div>
+    <div id="voice-sub" class="v-sub dim">按住圆球说话，松开发送</div>
+    <div id="voice-last" class="v-last"></div>
+  </section>
+
+  <!-- ── 会话抽屉 ────────────────────────────────────────── -->
+  <div id="drawer-mask" hidden></div>
+  <aside id="drawer" hidden>
+    <div class="d-head">
+      <h3 class="sec">对话</h3>
+      <button id="new-chat" class="btn small">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        新对话
+      </button>
+    </div>
+    <div id="conv-list"></div>
+    <div class="d-foot">
+      <div id="device-info" class="dim">—</div>
+      <button id="unpair" class="btn danger small">解除配对</button>
+    </div>
+  </aside>
+
+  <div id="toast" hidden></div>
+  <video id="scan-video" playsinline muted hidden></video>
 </main>
 <script src="app.js"></script>
 </body>
